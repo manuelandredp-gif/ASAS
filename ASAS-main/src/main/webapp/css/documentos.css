@@ -1,0 +1,347 @@
+/* =====================================================
+   documentos.css — Estilos de Documentos de Importación
+   Scope: .documentos-page
+   Preserva clases: custom-input, folder-card, drag-active
+   ===================================================== */
+
+/* ── Focus de inputs ───────────────────────────────── */
+.documentos-page .custom-input:focus {
+    border-color: var(--accent, #7C5CFC) !important;
+    box-shadow: 0 0 0 4px var(--accent-glow, rgba(124, 92, 252, 0.15)) !important;
+}
+
+/* ── Tarjetas de tipo de documento ─────────────────── */
+.documentos-page .folder-card {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.documentos-page .folder-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 20px 25px -5px rgba(59, 130, 246, 0.05),
+        0 10px 10px -5px rgba(59, 130, 246, 0.02);
+    border-color: var(--accent, #7C5CFC) !important;
+}
+
+.documentos-page .folder-card.is-selected {
+    border-color: var(--accent, #7C5CFC) !important;
+    box-shadow: 0 0 0 3px var(--accent-glow, rgba(124, 92, 252, 0.15));
+}
+
+/* ── Estado drag-and-drop activo ───────────────────── */
+.documentos-page .drag-active {
+    border-color: var(--accent, #7C5CFC) !important;
+    background-color: var(--accent-soft, #f0edff) !important;
+}
+
+/* ── Skeleton loader de documentos ─────────────────── */
+.documentos-page .doc-loading-row {
+    height: 1rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--surface-2, #f5f4f0) 25%, var(--surface-1, #faf9f6) 50%, var(--surface-2, #f5f4f0) 75%);
+    background-size: 200% 100%;
+    animation: doc-shimmer 1.4s infinite;
+}
+
+.documentos-page .doc-loading-row.short {
+    width: 60%;
+}
+
+@keyframes doc-shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* =====================================================
+   Estados visuales de documentos
+   Activos: doc-estado--pendiente, doc-estado--cargado
+   Reservados (backend aún no los devuelve):
+     doc-estado--validado, doc-estado--observado,
+     doc-estado--vencido, doc-estado--no-aplica
+   ===================================================== */
+
+/* Pendiente — el backend devuelve este estado */
+.doc-estado--pendiente {
+    background-color: var(--warning-soft, #fffbeb);
+    color: var(--warning, #d97706);
+    border-color: #fde68a;
+}
+
+/* Cargado — el backend devuelve este estado */
+.doc-estado--cargado {
+    background-color: var(--success-soft, #f0fdf4);
+    color: var(--success, #16a34a);
+    border-color: #bbf7d0;
+}
+
+/* ── Reservados para expansión futura ──────────────── */
+/* Usar solo cuando el backend devuelva el estado correspondiente */
+
+/* Validado — pendiente de soporte backend */
+.doc-estado--validado {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+/* Observado — pendiente de soporte backend */
+.doc-estado--observado {
+    background-color: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+}
+
+/* Vencido — pendiente de soporte backend */
+.doc-estado--vencido {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+/* No aplica — pendiente de soporte backend */
+.doc-estado--no-aplica {
+    background-color: var(--surface-2, #f5f4f0);
+    color: var(--text-tertiary, #9B9690);
+    border-color: var(--border, #E6E2D8);
+}
+
+
+/* =====================================================
+   Panel de ayuda / conocimiento para Documentos
+   ===================================================== */
+body.documentos-page.knowledge-modal-open {
+    overflow: hidden;
+}
+
+.documentos-page .knowledge-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9998;
+    transition: opacity 0.2s ease;
+}
+
+.documentos-page .knowledge-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    box-shadow: -10px 0 40px rgba(15, 23, 42, 0.12);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #1a1d2e;
+}
+
+.documentos-page .knowledge-drawer.is-open {
+    transform: translateX(0);
+}
+
+.documentos-page .knowledge-drawer__header {
+    padding: 24px;
+    border-bottom: 1px solid #e8eaf0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    background: #ffffff;
+}
+
+.documentos-page .knowledge-stage {
+    font-size: 10px;
+    font-weight: 800;
+    color: #5B50F0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 4px 0;
+}
+
+.documentos-page .knowledge-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1a1d2e;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.02em;
+}
+
+.documentos-page .knowledge-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5a6275;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.documentos-page .knowledge-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.documentos-page .knowledge-close:hover {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.documentos-page .knowledge-remember {
+    background: #F5F3FF;
+    border-bottom: 1px solid #E0D9FF;
+    padding: 16px 24px;
+}
+
+.documentos-page .knowledge-remember__label {
+    font-size: 9px;
+    font-weight: 800;
+    color: #5B50F0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.documentos-page .knowledge-remember__text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #4a40df;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.documentos-page .knowledge-drawer__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.documentos-page .knowledge-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.documentos-page .knowledge-section h4 {
+    font-size: 10px;
+    font-weight: 800;
+    color: #5a6275;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+}
+
+.documentos-page .knowledge-section p {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1d2e;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.documentos-page .knowledge-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 380px) {
+    .documentos-page .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.documentos-page .knowledge-warning {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    padding: 12px 14px;
+    border-radius: 12px;
+}
+
+.documentos-page .knowledge-warning h4 {
+    color: #D97706;
+}
+
+.documentos-page .knowledge-warning p {
+    color: #78350F;
+    font-size: 11px;
+}
+
+.documentos-page .knowledge-impact {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 12px 14px;
+    border-radius: 12px;
+}
+
+.documentos-page .knowledge-impact h4 {
+    color: #2563EB;
+}
+
+.documentos-page .knowledge-impact p {
+    color: #1E3A8A;
+    font-size: 11px;
+}
+
+.documentos-page .knowledge-drawer__footer {
+    padding: 20px 24px;
+    border-top: 1px solid #e8eaf0;
+    display: flex;
+    gap: 12px;
+    background: #ffffff;
+}
+
+.documentos-page .knowledge-btn {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    border: none;
+    outline: none;
+}
+
+.documentos-page .knowledge-btn--primary {
+    background: #5B50F0;
+    color: #ffffff;
+}
+
+.documentos-page .knowledge-btn--primary:hover {
+    background: #4a40df;
+    box-shadow: 0 4px 12px rgba(91, 80, 240, 0.2);
+}
+
+.documentos-page .knowledge-btn--secondary {
+    background: #ffffff;
+    color: #5B50F0;
+    border: 1.5px solid #e8eaf0;
+}
+
+.documentos-page .knowledge-btn--secondary:hover {
+    background: #F5F3FF;
+    border-color: #5B50F0;
+}

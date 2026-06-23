@@ -1,0 +1,19 @@
+@media(max-width:1050px){
+  .sidebar{transform:translateX(-100%)}
+  .main{margin-left:0;width:100%}
+  .content{padding:22px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .welcome,.login-card{grid-template-columns:1fr}
+  .login-left{display:none}
+}
+@media(max-width:720px){
+  h1{font-size:30px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .topbar{padding:0 18px}
+  .content{padding:16px}
+  .hero,.wizard,.section{padding:22px}
+  .stepper{grid-template-columns:repeat(4,1fr)}
+  .entity{grid-template-columns:1fr;gap:8px}
+  .timeline{grid-template-columns:1fr 1fr}
+  .profile-head{grid-template-columns:1fr}
+}

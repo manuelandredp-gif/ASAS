@@ -1,0 +1,9 @@
+id;email;nombre;roles;estado;ultimoAcceso;ruc;password;
+1;admin@importease.com;Administrador General;SUPER_ADMIN;ACTIVO;23/06/2026 08:15;20123456789;Admin123456*;
+2;administrador@importease.com;Administrador Operativo;ADMIN;ACTIVO;23/06/2026 08:10;20123456780;Admin123456*;
+3;operador@importease.com;Operador Aduanero;OPERADOR_ADUANERO;ACTIVO;23/06/2026 07:45;20123456781;Operador123456*;
+4;documentos@importease.com;Revisor Documental;REVISOR_DOCUMENTAL;ACTIVO;23/06/2026 08:02;20123456782;Documentos123456*;
+5;catalogos@importease.com;Gestor de Catálogos;GESTOR_CATALOGOS;ACTIVO;23/06/2026 06:12;20123456783;Catalogos123456*;
+6;contenido@importease.com;Gestor de Contenido Web;GESTOR_CONTENIDO;ACTIVO;23/06/2026 05:30;20123456784;Contenido123456*;
+7;auditor@importease.com;Auditor de Operaciones;AUDITOR;ACTIVO;23/06/2026 08:00;20123456785;Auditor123456*;
+8;cliente@importease.com;Cliente Importador;IMPORTADOR;ACTIVO;22/06/2026 19:40;20123456786;Cliente123456*;

@@ -1,0 +1,13 @@
+.herramienta-header{margin-bottom:20px}
+.herramienta-card{border:1px solid var(--linea);border-radius:20px;background:white;padding:22px;box-shadow:var(--sombra2);margin-bottom:18px}
+.resultado-card{background:#f8fbff;border:1px solid #bfdbfe;border-radius:20px;padding:22px;margin-top:16px}
+.herramienta-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.herramienta-chips .badge{cursor:pointer;transition:.18s}
+.herramienta-chips .badge:hover{transform:scale(1.04)}
+.sub-herramienta{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--linea);border-radius:18px;background:white;box-shadow:var(--sombra2);margin-bottom:14px;cursor:pointer;transition:.18s}
+.sub-herramienta:hover{transform:translateY(-2px);border-color:var(--azul)}
+.sub-herramienta .icon{margin:0}
+.tools-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.calc-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e8eef6;font-weight:700}
+.calc-row:last-child{background:#ecfdf5;border-radius:0 0 12px 12px;padding:14px 10px;font-size:18px;border-bottom:0}
+.calc-row span{color:var(--muted)}

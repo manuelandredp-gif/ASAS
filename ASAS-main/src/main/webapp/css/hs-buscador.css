@@ -1,0 +1,342 @@
+/* ================================================================
+   hs-buscador.css — Estilos específicos para buscador.jsp
+   Scope: clases dentro de .hs-buscador
+   ================================================================ */
+
+/* --- Configuración y Variables Temáticas --- */
+.hs-buscador {
+    --purple-primary: #5B50F0;
+    --purple-light: #7C74F5;
+    --purple-bg: rgba(91, 80, 240, 0.15);
+    --purple-glow: rgba(91, 80, 240, 0.3);
+    
+    --navy-dark: #f8fafc;
+    --navy-card: rgba(15, 23, 42, 0.6);
+    --navy-border: #1E253B;
+    
+    --success-green: #10B981;
+    --success-bg: rgba(16, 185, 129, 0.1);
+    --warning-orange: #F59E0B;
+    --warning-bg: rgba(245, 158, 11, 0.1);
+    --danger-red: #EF4444;
+    --danger-bg: rgba(239, 68, 68, 0.1);
+
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    --hover-shadow: 0 10px 30px rgba(91, 80, 240, 0.15);
+    background-color: transparent !important;
+}
+
+/* --- Animaciones --- */
+@keyframes digitFlip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(90deg); background: var(--purple-bg); }
+    100% { transform: rotateX(0deg); }
+}
+
+.digit-flip {
+    animation: digitFlip 0.4s ease-out;
+}
+
+/* --- Layout del Hero --- */
+.hs-hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+    .hs-hero-container {
+        grid-template-columns: 1fr;
+    }
+    .hs-hero-illustration-box {
+        display: none;
+    }
+}
+
+.hs-hero-illustration-box img {
+    max-height: 220px;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hs-hero-illustration-box:hover img {
+    transform: scale(1.05) translateY(-5px);
+}
+
+/* --- Tarjeta de Búsqueda Oscura (Navy Blue) --- */
+.hs-search-card {
+    background-color: var(--navy-card) !important;
+    border: 1px solid var(--navy-border) !important;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 12px 40px rgba(10, 13, 26, 0.2);
+}
+
+.hs-search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: #171C30;
+    border: 1.5px solid var(--navy-border);
+    border-radius: 16px;
+    padding: 6px 6px 6px 20px;
+    transition: all 0.3s ease;
+}
+
+.hs-search-input-wrapper:focus-within {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 4px rgba(124, 116, 245, 0.15);
+    background-color: #1A2038;
+}
+
+.hs-search-input {
+    background: transparent !important;
+    border: none !important;
+    outline: none;
+    color: #FFFFFF !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    width: 100%;
+}
+
+.hs-search-input::placeholder {
+    color: #64748B !important;
+    font-weight: 500;
+}
+
+.hs-search-subtext {
+    font-size: 0.78rem;
+    color: #475569;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.hs-search-btn {
+    background: linear-gradient(135deg, #7C3AED, #5B50F0) !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    font-size: 0.88rem !important;
+    letter-spacing: 0.02em;
+    padding: 14px 24px !important;
+    border-radius: 12px !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 4px 12px rgba(91, 80, 240, 0.3);
+}
+
+.hs-search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(91, 80, 240, 0.4);
+    filter: brightness(1.1);
+}
+
+.hs-search-btn:active {
+    transform: translateY(1px);
+}
+
+/* --- Sugerencias Populares --- */
+.hs-popular-tag {
+    background: rgba(255, 255, 255, 0.05);
+    color: #94A3B8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.hs-popular-tag:hover {
+    background: var(--purple-primary);
+    color: #FFFFFF;
+    border-color: var(--purple-primary);
+}
+
+/* --- Bloques de Dígitos (5 segmentos) --- */
+.hs-digit-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--navy-border);
+    border-radius: 16px;
+    padding: 16px 24px;
+}
+
+.hs-digit-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.hs-digit-box {
+    width: 44px;
+    height: 48px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.hs-selected .hs-digit-box {
+    border-color: var(--purple-light);
+    background: var(--purple-bg);
+    color: var(--navy-dark);
+    box-shadow: 0 0 0 3px rgba(91, 80, 240, 0.15);
+}
+
+.hs-digit-label {
+    font-size: 0.72rem;
+    color: #64748B;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* --- Tabla de Información Útil --- */
+.hs-info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hs-info-table tr {
+    border-bottom: 1.5px solid var(--navy-border);
+}
+
+.hs-info-table tr:last-child {
+    border-bottom: none;
+}
+
+.hs-info-table td {
+    padding: 12px 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.hs-info-label {
+    color: #64748B;
+    width: 45%;
+}
+
+.hs-info-value {
+    color: var(--navy-dark);
+}
+
+/* --- Ilustración de Clipboard (SVG inline) --- */
+.hs-checklist-illustration {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* --- Barras de Impuesto --- */
+.hs-tax-progress-bar {
+    height: 6px;
+    background-color: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.hs-tax-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: var(--purple-primary);
+}
+
+.hs-tax-progress-fill.av {
+    background: linear-gradient(90deg, var(--purple-primary), var(--purple-light));
+}
+
+.hs-tax-progress-fill.igv {
+    background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.hs-tax-progress-fill.isc {
+    background: linear-gradient(90deg, #EF4444, #F87171);
+}
+
+/* --- Banner de Alerta Horizontal inferior --- */
+.hs-alert-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.hs-alert-banner.warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.2);
+    color: #FBBF24;
+}
+
+.hs-alert-banner.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+    color: #34D399;
+}
+
+.hs-alert-banner-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid currentColor;
+    background: #FFFFFF;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.hs-alert-banner.warning .hs-alert-banner-btn {
+    color: #FBBF24;
+    border-color: #FBBF24;
+    background: transparent;
+}
+
+.hs-alert-banner.warning .hs-alert-banner-btn:hover {
+    background: #FFFBEB;
+}
+
+.hs-alert-banner.success .hs-alert-banner-btn {
+    color: #34D399;
+    border-color: #34D399;
+    background: transparent;
+}
+
+.hs-alert-banner.success .hs-alert-banner-btn:hover {
+    background: #ECFDF5;
+}
+
+/* --- Autocompletado --- */
+.ac-item {
+    cursor: pointer;
+    background-color: var(--navy-card);
+    color: var(--navy-dark);
+    transition: background-color 0.15s ease;
+    border-bottom: 1px solid var(--navy-border);
+}
+
+.ac-item:hover {
+    background-color: rgba(30, 41, 59, 0.8) !important;
+}

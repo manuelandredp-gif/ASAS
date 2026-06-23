@@ -1,0 +1,31 @@
+:root{
+  --azul:#0f5bff;
+  --azul2:#2563eb;
+  --azul3:#dbeafe;
+  --oscuro:#071b4d;
+  --texto:#0b1533;
+  --muted:#66758c;
+  --fondo:#f4f8ff;
+  --card:#ffffff;
+  --linea:#dce7f5;
+  --verde:#16a34a;
+  --naranja:#f59e0b;
+  --rojo:#dc2626;
+  --sombra:0 18px 50px rgba(7,27,77,.10);
+  --sombra2:0 8px 24px rgba(7,27,77,.08);
+  --radio:24px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Inter","Poppins","Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 85% 0%, #dff0ff 0, transparent 34%),
+    linear-gradient(135deg,#f8fbff 0%,#edf4ff 100%);
+  color:var(--texto);
+  min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}

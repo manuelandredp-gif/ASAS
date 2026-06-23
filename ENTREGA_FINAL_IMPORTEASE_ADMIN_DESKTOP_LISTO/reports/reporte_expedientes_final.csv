@@ -1,0 +1,7 @@
+id;titulo;descripcion;estado;usuario;hscode;observacion;
+EXP-001;Audífonos Bluetooth;Importación de audífonos inalámbricos de consumo masivo.;OBSERVADO;admin@importease.com;8517.62.00.00;Documento observado: Falta firma;
+EXP-002;Laptop Dell;Laptops corporativas importadas para distribución de oficina.;APROBADO;operador@importease.com;8471.30.00.00;
+EXP-003;Dron DJI Mini;Drones de fotografía aérea y recreación.;EN_PROCESO;operador@importease.com;8806.21.00.00;
+EXP-004;Perfume;Perfumes y fragancias importadas.;OBSERVADO;operador@importease.com;3303.00.00.00;
+EXP-005;Lentes;Lentes de sol deportivos polarizados.;RECHAZADO;admin@importease.com;9004.10.00.00;
+EXP-006;Producto regulado;Medicamentos y sustancias químicas controladas.;OBSERVADO;admin@importease.com;3004.90.00.00;
